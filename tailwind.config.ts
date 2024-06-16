@@ -19,6 +19,10 @@ const config = {
     },
     extend: {
       colors: {
+        dark:{
+          1:"#000000",
+          2:"#000000"
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
