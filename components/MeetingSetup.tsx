@@ -25,6 +25,7 @@ const MeetingSetup = ({
     if (isMicCamToggled) {
       call.camera.disable();
       call.microphone.disable();
+      // console.log("band hogya")
     } else {
       call.camera.enable();
       call.microphone.enable();

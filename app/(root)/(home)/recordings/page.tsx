@@ -1,3 +1,4 @@
+import CallList from '@/components/CallList'
 import React from 'react'
 
 const Recordings = () => {
@@ -6,6 +7,7 @@ const Recordings = () => {
       <h1 className='font-bold text-3xl'>
         Recordings
       </h1>
+      <CallList type='recordings'/>
     </section>
   )
 }

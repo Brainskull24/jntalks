@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import React from "react";
 import MobileNav from "./MobileNav";
+import { dark } from '@clerk/themes';
 import { SignedIn, UserButton } from "@clerk/nextjs";
 
 const Navbar = () => {
@@ -21,7 +22,9 @@ const Navbar = () => {
       </Link>
       <div className="flex justify-between items-center gap-5">
         <SignedIn>
-          <UserButton />
+          <UserButton afterSignOutUrl="/signin" appearance={{
+        baseTheme: dark
+      }} />
         </SignedIn>
         <MobileNav />
       </div>
