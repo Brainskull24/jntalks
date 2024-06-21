@@ -1,10 +1,27 @@
+'use client'
 import MeetingList from '@/components/MeetingList';
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 
 const HomePage = () => {
   const now = new Date();
-  const time = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-  const date = (new Intl.DateTimeFormat('en-US', { dateStyle: 'full' })).format(now);
+
+    const [time, setTime] = useState(() => {
+        return now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    });
+
+    const [date, setDate] = useState(() => {
+        return new Intl.DateTimeFormat('en-US', { dateStyle: 'full' }).format(now);
+    });
+
+    useEffect(() => {
+        const intervalId = setInterval(() => {
+            const newNow = new Date();
+            setTime(newNow.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }));
+            setDate(new Intl.DateTimeFormat('en-US', { dateStyle: 'full' }).format(newNow));
+        }, 1000);
+        return () => clearInterval(intervalId);
+    }, []);
+
   return (
     <section className='flex size-full flex-col gap-10 text-white'>
       <div className="h-[303px] w-full rounded-[20px] bg-hero bg-cover">
